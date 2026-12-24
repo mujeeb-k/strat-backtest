@@ -31,8 +31,16 @@ function trading_gui()
 
     function loadData()
         handles = fig.UserData;
-        dataPath = '/Users/jeeb/Downloads/Auto_Trading_data/';
+        dataPath = fullfile(fileparts(mfilename('fullpath')), 'data');
+        if ~isfolder(dataPath)
+            uialert(fig, sprintf('Data folder not found:\n%s\n\nCreate a folder named "data" next to trading_gui.m and put the CSV files in it.', dataPath), 'Data folder missing');
+            return;
+        end
         files = dir(fullfile(dataPath, '*.csv')); % Adjust pattern if necessary
+        if isempty(files)
+            uialert(fig, sprintf('No CSV files found in:\n%s', dataPath), 'No data files');
+            return;
+        end
         allData = struct();
         for i = 1:numel(files)
             filePath = fullfile(files(i).folder, files(i).name);

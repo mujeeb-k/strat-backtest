@@ -11,6 +11,8 @@ The trading strategy utilizes two primary technical indicators: the Moving Avera
 The system buys stocks when the MACD crosses above its signal line and the RSI indicates an oversold condition. Conversely, it sell stocks when the MACD crosses below its signal line and the RSI indicates an overbought condition.<br />
 
 
+Put the CSV files in a `data` folder next to `trading_gui.m`. Each filename must start with the ticker in capital letters (for example `AAPL.csv`), and each file needs a `dateTime` column in `yyyyMMdd HH:mm:ss` format and a `close` column of prices.
+
 <h2>Languages and Utilities Used</h2>
 
 - <b>MATLAB</b> 
